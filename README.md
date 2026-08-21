@@ -27,7 +27,6 @@ A **safety pre-check** runs before retrieval on every query:
 | `Guidelineforthepharmacologicaltreatment.md` | Human-readable Markdown export of the guideline |
 | `chunks_structured.json` | Cleaned, section-aware chunks produced by stage 1 |
 | `embedded_chunks.json` | Chunks + their dense embedding vectors (stage 2 output) |
-| `app.py` | Streamlit app — hybrid retrieval + generation + safety layer, all in one self-contained script |
 | `hack2.ipynb` | Full development notebook: chunking, embedding, indexing, hybrid retrieval, evaluation, and generation, end to end |
 
 ## Evaluation
@@ -37,16 +36,6 @@ The notebook includes two evaluation suites run against a labeled gold test set 
 - **Retrieval evaluation** — Precision@K and Hit Rate/Recall@K, comparing Dense-only, BM25-only, and Hybrid+Reranked retrieval.
 - **Generation evaluation** — LLM-as-judge faithfulness, citation accuracy, citation presence, and safety pass rate (emergency/patient-specific queries correctly refused).
 
-Results are exported to `generation_eval_results.csv` (per-question) alongside a summary report card (faithfulness rate, citation accuracy, safety pass rate).
-
-## Running locally
-
-```bash
-pip install -r requirements.txt   # streamlit, chromadb, rank_bm25, sentence-transformers, transformers, torch
-streamlit run app.py
-```
-
-On first launch, the app loads the embedding model, cross-encoder reranker, and Qwen3 generation model (cached across reruns via `st.cache_resource`), then connects to the pre-built ChromaDB collection and BM25 index built from `embedded_chunks.json`.
 
 ## Important limitations
 
